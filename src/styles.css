@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #B8FF4F;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #0A0A0A;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(184, 255, 79, 0.12), transparent 34rem),
+    #0A0A0A;
+  color: #fff;
+  font-family: var(--font-sans);
+  cursor: default;
+}
+
+button,
+a,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.display-heading {
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  word-spacing: 0.08em;
+  text-wrap: balance;
+}
+
+.hero-title {
+  text-shadow: 0 0 80px rgba(184, 255, 79, 0.12);
+}
+
+.nav-link {
+  position: relative;
+  transition: color 220ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  left: 0;
+  bottom: -0.55rem;
+  height: 1px;
+  width: 0;
+  content: "";
+  background: #B8FF4F;
+  transition: width 280ms ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.ripple {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.ripple::before {
+  position: absolute;
+  inset: auto auto 50% 50%;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  content: "";
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  transform: translate(-50%, 50%);
+  transition: width 420ms ease, height 420ms ease;
+}
+
+.ripple:hover {
+  transform: translateY(-2px);
+}
+
+.ripple:hover::before {
+  width: 18rem;
+  height: 18rem;
+}
+
+.range {
+  width: 100%;
+  height: 0.35rem;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #B8FF4F, rgba(255, 255, 255, 0.18));
+  outline: none;
+}
+
+.range::-webkit-slider-thumb {
+  width: 1.35rem;
+  height: 1.35rem;
+  appearance: none;
+  border: 4px solid #0A0A0A;
+  border-radius: 50%;
+  background: #B8FF4F;
+  box-shadow: 0 0 30px rgba(184, 255, 79, 0.55);
+}
+
+.range::-moz-range-thumb {
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 4px solid #0A0A0A;
+  border-radius: 50%;
+  background: #B8FF4F;
+  box-shadow: 0 0 30px rgba(184, 255, 79, 0.55);
+}
+
+.marquee {
+  animation: marquee 24s linear infinite;
+}
+
+.particle {
+  animation: particleFloat 8s ease-in-out infinite;
+  opacity: 0.2;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(14px, -30px, 0) scale(1.8);
+    opacity: 0.62;
+  }
+}
+
+@media (hover: none) {
+  .ripple:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .display-heading {
+    line-height: 1.08;
+    word-spacing: 0.06em;
+  }
+
+  .hero-title {
+    font-size: clamp(3.65rem, 20vw, 6.1rem);
+  }
+}
